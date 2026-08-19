@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Manager Job Market</title>
+    <meta
+      name="description"
+      content="Dashboard of 30 LinkedIn Product Manager jobs posted in Canada in the past 30 days."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <p class="eyebrow">Canada · LinkedIn · past 30 days</p>
+      <h1>Product Manager Job Market</h1>
+      <p class="lede" id="lede"></p>
+
+      <nav class="nav">
+        <a href="#overview">Overview</a>
+        <a href="#skills">Skills</a>
+        <a href="#trends">AI PM trends</a>
+        <a href="#jobs">Job sample</a>
+      </nav>
+
+      <section id="overview">
+        <div class="kpis" id="kpis"></div>
+        <div class="grid-2">
+          <div class="panel">
+            <h3>Top locations</h3>
+            <p class="caption">LinkedIn location on the posting</p>
+            <div id="locations"></div>
+          </div>
+          <div class="panel">
+            <h3>Top companies</h3>
+            <p class="caption">Unique employers in this sample</p>
+            <div class="chips" id="companies"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="skills">
+        <h2>Skills analysis</h2>
+        <p class="note">
+          Must-have skill categories inferred from job descriptions — not raw keyword hits.
+        </p>
+        <div class="grid-3">
+          <div class="panel">
+            <h3>Product skills</h3>
+            <p class="caption">Strategy, discovery, analytics, delivery</p>
+            <div id="product-skills"></div>
+          </div>
+          <div class="panel">
+            <h3>AI skills</h3>
+            <p class="caption">Only where the job requires AI work</p>
+            <div id="ai-skills"></div>
+          </div>
+          <div class="panel">
+            <h3>Technical skills</h3>
+            <p class="caption">Engineering partnership, APIs, fluency</p>
+            <div id="tech-skills"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="trends">
+        <h2>AI PM trends</h2>
+        <p class="note">
+          Technology counts are jobs whose LinkedIn JD mentions the term.
+          Responsibilities are from Core and High AI seats.
+        </p>
+        <div class="grid-2">
+          <div class="panel">
+            <h3>AI technologies mentioned</h3>
+            <p class="caption">LLM · GenAI · RAG · Agent · ML</p>
+            <div id="ai-tech"></div>
+          </div>
+          <div class="panel">
+            <h3>Common responsibilities</h3>
+            <p class="caption">Core + High AI PM seats</p>
+            <div id="ai-resp"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="jobs">
+        <h2>Job sample</h2>
+        <p class="note">
+          All analyzed jobs. Filter in place. Titles open the original LinkedIn posting.
+        </p>
+        <div class="filters">
+          <input id="search" type="search" placeholder="Search company, title, skill…" aria-label="Search jobs" />
+          <select id="relevance" aria-label="Filter by AI relevance">
+            <option value="All">All AI relevance</option>
+            <option>Core</option>
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+            <option>None</option>
+          </select>
+          <select id="location" aria-label="Filter by location"></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Title</th>
+                <th>Location</th>
+                <th>AI relevance</th>
+                <th>Key skills</th>
+              </tr>
+            </thead>
+            <tbody id="job-rows"></tbody>
+          </table>
+        </div>
+        <p class="count-line" id="job-count"></p>
+      </section>
+
+      <footer class="footer">
+        Static snapshot from LinkedIn guest job pages. Classified with JD analysis rules.
+        This view does not collect new jobs.
+      </footer>
+    </div>
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

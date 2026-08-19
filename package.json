@@ -1,0 +1,8 @@
+{
+  "name": "canada-pm-job-market",
+  "private": true,
+  "description": "Static Product Manager job-market dashboard for Vercel.",
+  "scripts": {
+    "build": "bash scripts/build-dashboard.sh"
+  }
+}
