@@ -1,0 +1,18 @@
+{
+  "discovered_or_attempted": 45,
+  "verified": 30,
+  "failed": 15,
+  "analyzed": 30,
+  "source": "LinkedIn (guest job posting pages)",
+  "jd_content": "All 30 verified jobs used LinkedIn JD text directly; no company-careers fallback.",
+  "date_window": "LinkedIn posted date within past 30 days as of 2026-08-19; 4 weeks ago included; 1 month ago and older excluded.",
+  "geography": "Canada (LinkedIn location)",
+  "role_filter": "Product Manager-related; non-PM titles failed.",
+  "dashboard": "not built",
+  "files": [
+    "jobs_verified.json",
+    "jobs_failed.json",
+    "jobs_analyzed.json",
+    "jobs_analyzed.csv"
+  ]
+}
